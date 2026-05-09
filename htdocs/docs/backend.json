@@ -1,0 +1,98 @@
+
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "type": "object",
+      "description": "Represents an UrbanRide user (Driver, Customer, or Admin).",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["driver", "customer", "admin"] },
+        "status": { "type": "string", "enum": ["active", "blocked"], "default": "active" },
+        "referralCode": { "type": "string" },
+        "credits": { "type": "number" },
+        "referredBy": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "rating": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "ratingSum": { "type": "number" }
+      },
+      "required": ["id", "name", "email", "role", "referralCode", "credits"]
+    },
+    "Ride": {
+      "title": "Ride",
+      "type": "object",
+      "description": "A ride created by a driver.",
+      "properties": {
+        "id": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "vehicleName": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "startLocation": { "type": "string" },
+        "destination": { "type": "string" },
+        "availableSeats": { "type": "number" },
+        "totalSeats": { "type": "number" },
+        "time": { "type": "string", "format": "date-time" },
+        "priceCredits": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed", "cancelled"] }
+      },
+      "required": ["id", "driverId", "vehicleName", "startLocation", "destination", "availableSeats", "time", "priceCredits", "status"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "type": "object",
+      "description": "A booking made by a customer.",
+      "properties": {
+        "id": { "type": "string" },
+        "rideId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "vehicleName": { "type": "string" },
+        "status": { "type": "string", "enum": ["confirmed", "cancelled", "pending"] },
+        "bookingDate": { "type": "string", "format": "date-time" },
+        "rated": { "type": "boolean" }
+      },
+      "required": ["id", "rideId", "customerId", "driverId", "status", "bookingDate"]
+    },
+    "Message": {
+      "title": "Message",
+      "type": "object",
+      "description": "A chat message within a booking.",
+      "properties": {
+        "id": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "bookingId", "senderId", "text", "timestamp"]
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/backend/entities/User" },
+      "description": "User profiles for both drivers and customers."
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/backend/entities/Ride" },
+      "description": "Available and past rides."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/backend/entities/Booking" },
+      "description": "Ride bookings."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/backend/entities/Message" },
+      "description": "Chat messages."
+    }
+  }
+}

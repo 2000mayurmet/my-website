@@ -1,0 +1,64 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "A scenic road winding through mountains, perfect for a car rental website hero background.",
+      "imageUrl": "https://images.unsplash.com/photo-1700692955799-c23fe7c85159?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzY2VuaWMlMjByb2FkfGVufDB8fHx8MTc2NzUxOTk2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scenic road"
+    },
+    {
+      "id": "car-suv-1",
+      "description": "A modern white SUV parked in a city.",
+      "imageUrl": "https://images.unsplash.com/photo-1684849311658-eba18b95ba9d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3aGl0ZSUyMHN1dnxlbnwwfHx8fDE3Njc1MzU3MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white suv"
+    },
+    {
+      "id": "car-sedan-1",
+      "description": "A sleek black sedan on a coastal road.",
+      "imageUrl": "https://images.unsplash.com/photo-1645994994459-3bcca728769a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxibGFjayUyMHNlZGFufGVufDB8fHx8MTc2NzU1MDM2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "black sedan"
+    },
+    {
+      "id": "car-hatchback-1",
+      "description": "A compact red hatchback, ideal for city driving.",
+      "imageUrl": "https://images.unsplash.com/photo-1680187297370-449d7b9e88a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyZWQlMjBoYXRjaGJhY2t8ZW58MHx8fHwxNzY3NjI0NzY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red hatchback"
+    },
+    {
+      "id": "car-convertible-1",
+      "description": "A blue convertible with the top down on a sunny day.",
+      "imageUrl": "https://images.unsplash.com/photo-1650741308419-bbfebf9cddbc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxibHVlJTIwY29udmVydGlibGV8ZW58MHx8fHwxNzY3NjM1MzM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blue convertible"
+    },
+    {
+      "id": "car-truck-1",
+      "description": "A rugged pickup truck in a rural setting.",
+      "imageUrl": "https://images.unsplash.com/photo-1607535882326-e3bd656233b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwaWNrdXAlMjB0cnVja3xlbnwwfHx8fDE3Njc1MjA4MzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pickup truck"
+    },
+    {
+      "id": "car-suv-2",
+      "description": "A family-friendly silver SUV.",
+      "imageUrl": "https://images.unsplash.com/photo-1759782180284-d8ebc5688a85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzaWx2ZXIlMjBzdXZ8ZW58MHx8fHwxNzY3NjM2ODUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "silver suv"
+    },
+    {
+      "id": "avatar-1",
+      "description": "Avatar for a male customer.",
+      "imageUrl": "https://images.unsplash.com/photo-1624395213043-fa2e123b2656?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njc1NjE3NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-2",
+      "description": "Avatar for a female customer.",
+      "imageUrl": "https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NzU3OTc1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-3",
+      "description": "Avatar for another customer.",
+      "imageUrl": "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njc2MzU5OTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // युजरचा डेटा मिळवण्यासाठी हेल्पर फंक्शन
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/request.auth.uid).data;
+    }
+
+    // युजर ॲडमिन आहे का हे तपासण्यासाठी फंक्शन
+    function isAdmin() {
+      return request.auth != null && 
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') == 'admin';
+    }
+
+    // युजर ब्लॉक आहे का हे तपासण्यासाठी फंक्शन
+    function isNotBlocked() {
+      return request.auth != null && 
+             (!exists(/databases/$(database)/documents/users/$(request.auth.uid)) || 
+              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('status', 'active') != 'blocked');
+    }
+
+    // युजर्स कलेक्शनसाठी नियम
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      // स्वतःचा डेटा लिहिण्याची किंवा ॲडमिन असल्यास परवानगी
+      allow write: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      // युजर हटवण्यासाठी फक्त ॲडमिनला परवानगी
+      allow delete: if request.auth != null && isAdmin();
+    }
+
+    // राईड्स कलेक्शनसाठी नियम
+    match /rides/{rideId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && isNotBlocked();
+      allow update, delete: if request.auth != null && (resource.data.driverId == request.auth.uid || isAdmin()) && isNotBlocked();
+    }
+
+    // बुकिंग्स कलेक्शनसाठी नियम
+    match /bookings/{bookingId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && isNotBlocked();
+      allow update, delete: if request.auth != null && 
+        (resource.data.customerId == request.auth.uid || resource.data.driverId == request.auth.uid || isAdmin()) && 
+        isNotBlocked();
+    }
+
+    // मेसेजेस कलेक्शनसाठी नियम
+    match /messages/{messageId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && isNotBlocked();
+    }
+  }
+}
